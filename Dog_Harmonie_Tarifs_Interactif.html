@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#203b30">
+<title>Dog Harmonie — Prestations et tarifs</title>
+<style>
+:root{--green:#203b30;--green2:#2d4a3d;--cream:#f6f1e8;--terra:#a66f5e;--ink:#26332d;--muted:#6f746d;--line:#ded8cc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fbfaf7;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+header{background:var(--green);color:var(--cream);padding:34px 20px 30px;border-bottom:5px solid var(--terra)}
+.wrap{width:min(100% - 28px,900px);margin:0 auto}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#d8b5a6;font-weight:700;margin:0 0 8px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(1.25rem,7.4vw,4rem);margin:0 0 12px;white-space:nowrap}
+header p{max-width:38rem;margin:0;color:#f1e9df}
+section{margin:20px 0 28px}
+.section-title{font-size:1.65rem;color:var(--green);margin:0 0 12px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:12px 0;box-shadow:0 3px 14px rgba(32,59,48,.045)}
+.card .card-heading{padding:17px 16px;display:flex;align-items:center;gap:12px;background:var(--green);color:white}
+.num{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.78;display:block;margin-bottom:4px}
+.summary-title{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;line-height:1.25}
+.price{display:inline-block;margin-top:8px;font-weight:750;font-size:1.1rem;color:inherit}
+.content{padding:16px 17px 18px}
+.content p{margin:0 0 11px}
+.content ul{margin:8px 0 12px;padding-left:21px}
+.content li{margin:5px 0}
+.label{font-weight:750;color:var(--green)}
+.package-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.package .content{padding-bottom:16px}
+.quote{background:var(--green);color:var(--cream);border-radius:16px;padding:23px 19px;text-align:center;margin:26px 0}
+.quote h2{font-size:1.55rem;margin:0 0 10px}
+.quote p{margin:0}
+.contact{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 30px}
+.btn{display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;border-radius:999px;padding:14px 18px;font-weight:750;min-height:48px}
+.btn.primary{background:var(--green);color:white}
+.btn.secondary{border:1px solid var(--green);color:var(--green);background:white}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:0 0 28px}
+.small{font-size:.9rem;color:var(--muted)}
+@media(min-width:650px){
+ .wrap{width:min(100% - 48px,900px)}
+ header{padding:52px 24px 44px}
+ .package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .contact{grid-template-columns:1fr 1fr}
+ .card .card-heading{padding:20px}
+ .content{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.bubble {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+}
+.bubble-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 148px;
+  padding: 20px;
+  color: var(--cream);
+  background: var(--green);
+}
+.bubble-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.12;
+}
+.bubble-subtitle { font-size: .92rem; }
+.first { margin: 18px 0 16px; }
+.first .bubble-toggle {
+  min-height: 196px;
+  padding: clamp(20px, 4vw, 36px);
+  background: var(--green);
+  color: var(--cream);
+}
+.first .bubble-title { font-size: clamp(1.85rem, 5vw, 3rem); }
+.first .price { margin: 0; }
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 14px;
+}
+.bubble-index {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-weight: 700;
+}
+.bubble-body { padding: 14px; overflow-wrap: anywhere; }
+.bubble-body > :first-child { margin-top: 0; }
+.bubble-body > :last-child { margin-bottom: 0; }
+.bubble-body ul { padding-left: 20px; }
+.bubble-body li + li { margin-top: 6px; }
+.bubble-body .card .card-heading { padding: 12px; gap: 6px; }
+.bubble-body .summary-title { font-size: 1.1rem; }
+.collective { margin-top: 16px; }
+.collective > .bubble-toggle {
+  align-items: center;
+  text-align: center;
+  min-height: 164px;
+  padding: clamp(20px, 4vw, 36px);
+}
+.collective .price { margin: 0; }
+.bottom-bubble { margin: 16px 0 26px; background: var(--cream); }
+.bottom-bubble .quote { margin: 0; border-radius: 0; }
+.quote .form-link { display: inline-flex; margin-top: 16px; }
+.bottom-bubble section { margin: 0; padding: 22px; }
+.bottom-bubble .contact { margin: 16px 0; }
+.bottom-bubble .small { margin-bottom: 0; }
+.service > .bubble-toggle { min-height: 190px; }
+@media (min-width: 650px) {
+  .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .service > .bubble-toggle { min-height: 240px; }
+}
+.details-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-color: var(--terra);
+  background: var(--terra);
+  color: #17140f;
+  font-weight: 700;
+  text-decoration: none;
+}
+.details-link:hover { text-decoration: underline; }
+.details-link:focus-visible { outline: 2px solid #17140f; outline-offset: -5px; }
+</style>
+<style>
+.dh-site-header {position:sticky;top:0;z-index:20;background:#fbfaf7;border-bottom:3px solid #a66f5e;color:#203b30;font-family:system-ui,-apple-system,sans-serif}
+.dh-site-bar {display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1120px,calc(100% - 32px));min-height:74px;margin:0 auto;position:relative}
+.dh-site-brand {display:inline-flex;align-items:center;flex-shrink:0;color:inherit;text-decoration:none;font-weight:750;letter-spacing:.04em}
+.dh-site-brand img {display:block;width:clamp(130px,18vw,174px);max-height:60px;object-fit:contain}
+.dh-site-desktop {display:flex;flex-wrap:wrap;justify-content:flex-end;column-gap:16px;row-gap:4px}
+.dh-site-header nav a {color:inherit;text-decoration:none;font-size:.9rem}
+.dh-site-header nav a:hover,.dh-site-header nav a:focus-visible {text-decoration:underline;text-underline-offset:4px}
+.dh-site-mobile {display:none}
+@media (max-width:800px) {
+  .dh-site-desktop {display:none}
+  .dh-site-mobile {display:block;margin-left:auto}
+  .dh-site-mobile summary {list-style:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(32,59,48,.88);color:#f6f1e8;cursor:pointer}
+  .dh-site-mobile summary::-webkit-details-marker {display:none}
+  .dh-site-mobile summary:focus-visible {outline:2px solid #a66f5e;outline-offset:3px}
+  .dh-menu-icon,.dh-menu-icon::before,.dh-menu-icon::after {width:20px;height:2px;border-radius:1px;background:currentColor}
+  .dh-menu-icon {display:block;position:relative}
+  .dh-menu-icon::before,.dh-menu-icon::after {content:"";position:absolute;left:0}
+  .dh-menu-icon::before {top:-6px}
+  .dh-menu-icon::after {top:6px}
+  .dh-site-mobile[open] .dh-menu-icon {background:transparent}
+  .dh-site-mobile[open] .dh-menu-icon::before {top:0;transform:rotate(45deg)}
+  .dh-site-mobile[open] .dh-menu-icon::after {top:0;transform:rotate(-45deg)}
+  .dh-site-mobile:not([open]) .dh-site-panel {display:none}
+  .dh-site-mobile[open] .dh-site-panel {display:grid;position:absolute;top:calc(100% + 10px);right:0;width:min(100%,360px);max-height:calc(100vh - 94px);max-height:calc(100dvh - 94px);overflow:auto;gap:2px;padding:12px;border:1px solid #a66f5e;border-radius:24px;background:rgba(32,59,48,.92);color:#f6f1e8;box-shadow:0 12px 32px #203b3038}
+  .dh-site-panel a {display:grid;place-items:center;min-height:44px;padding:6px 10px;border-radius:12px;text-align:center}
+  .dh-site-panel a:hover,.dh-site-panel a:focus-visible {background:#2d4a3d}
+}
+</style>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  .dh-service-content-waiting:not(:focus-within) { opacity:0 }
+  .dh-service-content-revealed:not(:focus-within) { animation:dh-service-fade 2.2s ease-in-out both }
+}
+@keyframes dh-service-fade { from { opacity:0 } to { opacity:1 } }
+</style>
+<style>
+.dh-bilan {margin:28px 0;padding:clamp(18px,4vw,36px);background:#203b30;color:#f6f1e8;border-radius:22px}
+.dh-bilan h2 {margin:0 0 .65rem;color:inherit;font:clamp(1.55rem,4vw,2.3rem)/1.16 Georgia,serif}
+.dh-bilan > p {margin:0 0 1.25rem;max-width:65ch}
+.dh-bilan-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;align-items:start}
+.dh-bilan-card {background:#f6f1e8;color:#203b30;border-radius:14px;border:1px solid #a66f5e}
+.dh-bilan-card summary {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px;padding:14px 16px;cursor:pointer;list-style:none;font-weight:650;line-height:1.35}
+.dh-bilan-card summary::-webkit-details-marker {display:none}
+.dh-bilan-icon {flex:none;font-size:1.35rem}
+.dh-bilan-icon::before {content:"+"}
+.dh-bilan-card[open] .dh-bilan-icon::before {content:"−"}
+.dh-bilan-card p {margin:0;padding:0 16px 16px;line-height:1.5}
+.dh-bilan-card summary:focus-visible {outline:2px solid #8b5141;outline-offset:-4px;border-radius:14px}
+</style>
+<style>
+.offer-grid, .offer-extras { display: grid; gap: 16px; }
+.offer-grid { margin-top: 24px; }
+.offer-extras { margin-top: 16px; }
+.offer { display: flex; flex-direction: column; padding: clamp(20px, 3vw, 32px); background: #fffdf8; color: var(--green); border: 1px solid var(--line); border-radius: 8px; }
+.offer-featured { background: linear-gradient(145deg, var(--green2), var(--green)); color: var(--cream); border-color: var(--green); }
+.offer-kicker { font-size: .73rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 24px; color: #825244; }
+.offer-featured > h2 { color: inherit; }
+.offer-featured .offer-kicker { color: #f0cabb; }
+.offer h2 { font-size: clamp(1.6rem, 3.2vw, 2.45rem); line-height: 1.07; margin: 0; }
+.offer-rate { margin: 18px 0; font: clamp(1.75rem, 4vw, 3rem)/1 Georgia, serif; }
+.offer ul { padding: 0; list-style: none; margin: 0 0 24px; }
+.offer li { border-top: 1px solid var(--line); padding: 10px 0; }
+.offer-featured li { border-color: #f6f1e844; }
+.offer .btn { align-self: flex-start; margin-top: auto; padding: 12px 18px; }
+.offer-featured .btn { background: var(--cream); color: var(--green); }
+.offer-extras .offer { background: var(--cream); }
+.offer-extras .offer h2 { font-size: 1.5rem; }
+.offer-extras .offer-rate { font-size: 1.65rem; margin: 10px 0; }
+.offer-extras .offer p:last-child { margin-bottom: 0; }
+@media (min-width: 760px) {
+  .offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .offer-grid h2 { min-height: 2.14em; }
+  .offer-extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+
+</head>
+<body>
+<div class="dh-site-header">
+<div class="dh-site-bar">
+<a class="dh-site-brand" href="index.html#accueil" aria-label="Dog Harmonie, accueil">Dog Harmonie</a>
+<nav class="dh-site-desktop" aria-label="Navigation principale">
+<a href="index.html#accueil">Accueil</a>
+<a href="mon-parcours.html">Mon approche</a>
+<a href="Dog_Harmonie_Tarifs_Interactif.html">Prestations</a>
+<a href="index.html#accompagnements">Accompagnements</a>
+<a href="index.html#moments-title">Mes conseils</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+<details class="dh-site-mobile">
+<summary aria-label="Menu principal"><span class="dh-menu-icon" aria-hidden="true"></span></summary>
+<nav class="dh-site-panel" aria-label="Navigation principale">
+<a href="index.html#accueil">Accueil</a>
+<a href="mon-parcours.html">Mon approche</a>
+<a href="Dog_Harmonie_Tarifs_Interactif.html">Prestations</a>
+<a href="index.html#accompagnements">Accompagnements</a>
+<a href="index.html#moments-title">Mes conseils</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+</details>
+</div>
+</div>
+<header class="tarifs-intro" style="position:static;padding:clamp(16px,3vw,26px) 20px">
+  <div class="wrap">
+    <p class="eyebrow" style="margin:0;line-height:1">CHOISIR LE BON ACCOMPAGNEMENT</p>
+    <h1 style="margin:0;line-height:1;font-size:clamp(1.25rem,6.6vw,3rem)">Prestations et tarifs</h1>
+    <h2 style="color:#f1e9df;margin:0 0 .4em;line-height:1.1">Un accompagnement ancré dans votre quotidien</h2>
+    <p>Le premier rendez-vous est consacré à l’étude du comportement de votre chien. On prend le temps de comprendre les situations qui vous posent des difficultés et de définir vos priorités. Vous pouvez ensuite choisir une séance ciblée sur un besoin précis ou un suivi personnalisé, avec des rendez-vous réguliers pour ajuster les exercices au fil de vos progrès.</p>
+  </div>
+</header>
+<main class="wrap" data-service-fade>
+  <div class="offer-grid">
+    <article class="offer offer-featured">
+      <p class="offer-kicker">La première étape</p>
+      <h2>Étude de comportement</h2>
+      <p class="offer-rate">80 €</p>
+      <ul>
+        <li>Observation à domicile et en extérieur</li>
+        <li>Compréhension des difficultés du quotidien</li>
+        <li>Définition de vos priorités</li>
+      </ul>
+      <a class="btn primary" href="./index.html#contact-form">Demander un bilan</a>
+    </article>
+    <article class="offer">
+      <p class="offer-kicker">Après le bilan</p>
+      <h2>Séance individuelle</h2>
+      <p class="offer-rate">60 €</p>
+      <ul>
+        <li>45 minutes à 1 heure</li>
+        <li>Travail sur un objectif précis</li>
+        <li>Mise en pratique en situation réelle</li>
+      </ul>
+      <a class="btn primary" href="./index.html#contact-form">Demander une séance</a>
+    </article>
+    <article class="offer">
+      <p class="offer-kicker">Accompagnement approfondi</p>
+      <h2>Les formules</h2>
+      <p class="offer-rate">Dès 300 €</p>
+      <ul>
+        <li>Accompagnements de 5 ou 10 séances</li>
+        <li>Rendez-vous réguliers</li>
+        <li>Accompagnement personnalisé sur devis</li>
+      </ul>
+      <a class="btn primary" href="./Dog_Harmonie_Details_Prestations.html">Voir les détails</a>
+    </article>
+  </div>
+  <div class="offer-extras">
+    <article class="offer">
+      <h2>L’éveil du chiot</h2>
+      <p class="offer-rate">60 €</p>
+      <p>Des bases solides pour un compagnon bien dans ses pattes.</p>
+    </article>
+    <article class="offer">
+      <h2>Séances collectives</h2>
+      <p class="offer-rate">40 €</p>
+      <p>Progressez avec votre chien et partagez un bon moment avec d’autres duos.</p>
+    </article>
+  </div>
+
+  <section class="dh-bilan" aria-labelledby="dh-bilan-title">
+    <h2 id="dh-bilan-title">Quand demander un bilan comportemental ?</h2>
+    <p>Le bilan nous permet de comprendre ce qui se passe dans votre quotidien et de définir les premières étapes de l’accompagnement. Touchez ou cliquez sur la situation qui vous concerne.</p>
+    <div class="dh-bilan-grid">
+      <details class="dh-bilan-card"><summary>Mon chien réagit face aux autres chiens<span class="dh-bilan-icon" aria-hidden="true"></span></summary><p>On repère les situations où il réagit et la distance à laquelle il reste à l’aise.</p></details>
+      <details class="dh-bilan-card"><summary>Mon chien aboie au moindre bruit<span class="dh-bilan-icon" aria-hidden="true"></span></summary><p>On identifie les sons qui le font réagir et on observe comment il retrouve son calme.</p></details>
+      <details class="dh-bilan-card"><summary>Mon chien vit mal mes absences<span class="dh-bilan-icon" aria-hidden="true"></span></summary><p>On fait le point sur ce qui se passe avant, pendant et après vos départs.</p></details>
+      <details class="dh-bilan-card"><summary>J’accueille un chiot<span class="dh-bilan-icon" aria-hidden="true"></span></summary><p>On pose ensemble les premiers repères pour le repos, les sorties et la vie à la maison.</p></details>
+      <details class="dh-bilan-card"><summary>Mon chien tire en laisse<span class="dh-bilan-icon" aria-hidden="true"></span></summary><p>On observe les moments où la laisse se tend pour travailler des promenades plus agréables.</p></details>
+      <details class="dh-bilan-card"><summary>Mon chien ne revient pas quand je l’appelle<span class="dh-bilan-icon" aria-hidden="true"></span></summary><p>On regarde dans quelles situations le rappel fonctionne déjà et quelles distractions le rendent plus difficile.</p></details>
+    </div>
+  </section>
+  <div class="bubble bottom-bubble">
+  <div class="quote">
+    <h2>Une méthode ancrée dans le réel</h2>
+    <p>Comprendre avant d'intervenir. Un accompagnement réussi prend en compte l'animal, son milieu et les capacités de celui qui partage sa vie.</p>
+    <a class="btn secondary form-link" href="./index.html#contact-form">Parlons de votre chien</a>
+  </div>
+
+  <section aria-labelledby="contact">
+    <h2 class="section-title" id="contact">Une question ?</h2>
+    <p>Pour échanger sur vos besoins ou organiser un premier rendez-vous, contactez-moi.</p>
+    <div class="contact">
+      <a class="btn primary" href="tel:+33783467226">Appeler · 07 83 46 72 26</a>
+      <a class="btn secondary" href="https://wa.me/33783467226" target="_blank" rel="noopener">Contacter sur WhatsApp</a>
+    </div>
+    <p class="small">Dog Harmonie · Paris et alentours</p>
+  </section>
+  </div>
+</main>
+<footer class="wrap">Dog Harmonie · Prestations et tarifs</footer>
+<script>
+document.addEventListener('click', event => {
+  const menu = document.querySelector('.dh-site-mobile[open]');
+  if (menu && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false;
+});
+document.addEventListener('keydown', event => {
+  const menu = document.querySelector('.dh-site-mobile[open]');
+  if (menu && event.key === 'Escape') {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
+</script>
+<script>
+(() => {
+  const page = document.querySelector('main[data-service-fade]');
+  if (!page || !('IntersectionObserver' in window) ||
+      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.classList.replace('dh-service-content-waiting', 'dh-service-content-revealed');
+      observer.unobserve(target);
+    }
+  });
+  const targets = [
+    ...page.previousElementSibling.querySelectorAll('.wrap > *'),
+    ...page.querySelectorAll('article.bubble, .details-back, .details-link, .bottom-bubble > *, .dh-bilan'),
+    page.nextElementSibling
+  ];
+  for (const target of targets) {
+    target.classList.add('dh-service-content-waiting');
+    observer.observe(target);
+  }
+})();
+</script>
+</body>
+</html>
